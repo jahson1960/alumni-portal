@@ -28,6 +28,7 @@ $experienceLabel = !empty($job['experience_level']) ? (\App\Models\Job::EXPERIEN
   <div class="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-6 items-start">
 
     <!-- Main -->
+    <div class="space-y-6">
     <div class="card !p-0 overflow-hidden">
       <div class="p-6 md:p-8">
         <div class="flex flex-wrap items-start justify-between gap-5 mb-4">
@@ -109,66 +110,103 @@ $experienceLabel = !empty($job['experience_level']) ? (\App\Models\Job::EXPERIEN
         <?php endif; ?>
       </div>
 
-      <!-- Tabbed layout: desktop only. Mobile gets its own stacked-sections block below, in a fixed reading order. -->
-      <div class="hidden lg:block">
-      <div class="flex items-center gap-6 px-6 md:px-8 border-t border-slate-100 overflow-x-auto overflow-y-hidden">
-        <button type="button" class="job-tab-link flex items-center gap-2 text-sm font-semibold py-3.5 border-b-2 -mb-px whitespace-nowrap text-gold border-gold" data-tab="overview">Overview</button>
-        <?php if (!empty($job['responsibilities'])): ?>
-          <button type="button" class="job-tab-link flex items-center gap-2 text-sm font-semibold py-3.5 border-b-2 -mb-px whitespace-nowrap text-slate-500 border-transparent hover:text-primary-navy" data-tab="responsibilities">Responsibilities</button>
-        <?php endif; ?>
-        <?php if (!empty($job['requirements'])): ?>
-          <button type="button" class="job-tab-link flex items-center gap-2 text-sm font-semibold py-3.5 border-b-2 -mb-px whitespace-nowrap text-slate-500 border-transparent hover:text-primary-navy" data-tab="requirements">Requirements</button>
-        <?php endif; ?>
-        <?php if (!empty($job['company_about'])): ?>
-          <button type="button" class="job-tab-link flex items-center gap-2 text-sm font-semibold py-3.5 border-b-2 -mb-px whitespace-nowrap text-slate-500 border-transparent hover:text-primary-navy" data-tab="about">About <?= e($job['company']) ?></button>
-        <?php endif; ?>
-      </div>
+    </div>
 
-      <div class="p-6 md:p-8 space-y-6">
-        <div class="job-tab-panel" data-panel="role">
+    <!-- Desktop-only card stack, one section per card. Mobile gets its own identical stack below, in a fixed reading order. -->
+    <div class="hidden lg:block space-y-6">
+      <?php if (!empty($job['company_about'])): ?>
+        <div class="card p-5">
           <div class="flex items-start gap-3 mb-3">
-            <div class="w-9 h-9 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center flex-shrink-0"><i class="fa-regular fa-file-lines"></i></div>
-            <h3 class="text-base font-extrabold text-primary-navy pt-1.5">About the Role</h3>
+            <div class="w-9 h-9 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center flex-shrink-0"><i class="fa-regular fa-building"></i></div>
+            <h3 class="text-base font-extrabold text-primary-navy pt-1.5">About <?= e($job['company']) ?></h3>
           </div>
-          <div class="prose prose-sm md:prose-base max-w-none prose-headings:text-primary-navy prose-a:text-gold"><?= $job['description'] ?></div>
+          <div class="prose prose-sm md:prose-base max-w-none prose-headings:text-primary-navy prose-a:text-gold"><?= $job['company_about'] ?></div>
+          <?php if (!empty($companyWebsite)): ?>
+            <a href="<?= e($companyWebsite) ?>" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-gold hover:underline mt-3 inline-flex items-center gap-1.5">Visit Company Website <i class="fa-solid fa-arrow-right"></i></a>
+          <?php endif; ?>
         </div>
+      <?php endif; ?>
 
-        <?php if (!empty($job['responsibilities'])): ?>
-          <div class="job-tab-panel pt-6 border-t border-slate-100" data-panel="responsibilities">
-            <div class="flex items-start gap-3 mb-3">
-              <div class="w-9 h-9 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-bullseye"></i></div>
-              <h3 class="text-base font-extrabold text-primary-navy pt-1.5">Key Responsibilities</h3>
-            </div>
-            <div class="prose prose-sm md:prose-base max-w-none prose-headings:text-primary-navy prose-a:text-gold prose-ul:list-disc marker:text-gold"><?= $job['responsibilities'] ?></div>
+      <div class="card p-5">
+        <div class="flex items-start gap-3 mb-3">
+          <div class="w-9 h-9 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center flex-shrink-0"><i class="fa-regular fa-file-lines"></i></div>
+          <h3 class="text-base font-extrabold text-primary-navy pt-1.5">About the Role</h3>
+        </div>
+        <div class="prose prose-sm md:prose-base max-w-none prose-headings:text-primary-navy prose-a:text-gold"><?= $job['description'] ?></div>
+      </div>
+
+      <?php if (!empty($job['responsibilities'])): ?>
+        <div class="card p-5">
+          <div class="flex items-start gap-3 mb-3">
+            <div class="w-9 h-9 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-bullseye"></i></div>
+            <h3 class="text-base font-extrabold text-primary-navy pt-1.5">Key Responsibilities</h3>
           </div>
-        <?php endif; ?>
+          <div class="prose prose-sm md:prose-base max-w-none prose-headings:text-primary-navy prose-a:text-gold prose-ul:list-disc marker:text-gold"><?= $job['responsibilities'] ?></div>
+        </div>
+      <?php endif; ?>
 
-        <?php if (!empty($job['requirements'])): ?>
-          <div class="job-tab-panel pt-6 border-t border-slate-100" data-panel="requirements">
-            <div class="flex items-start gap-3 mb-3">
-              <div class="w-9 h-9 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center flex-shrink-0"><i class="fa-regular fa-user"></i></div>
-              <h3 class="text-base font-extrabold text-primary-navy pt-1.5">Requirements</h3>
-            </div>
-            <div class="prose prose-sm md:prose-base max-w-none prose-headings:text-primary-navy prose-a:text-gold prose-ul:list-disc marker:text-gold"><?= $job['requirements'] ?></div>
+      <?php if (!empty($job['requirements'])): ?>
+        <div class="card p-5">
+          <div class="flex items-start gap-3 mb-3">
+            <div class="w-9 h-9 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center flex-shrink-0"><i class="fa-regular fa-user"></i></div>
+            <h3 class="text-base font-extrabold text-primary-navy pt-1.5">Requirements</h3>
           </div>
-        <?php endif; ?>
+          <div class="prose prose-sm md:prose-base max-w-none prose-headings:text-primary-navy prose-a:text-gold prose-ul:list-disc marker:text-gold"><?= $job['requirements'] ?></div>
+        </div>
+      <?php endif; ?>
 
-        <?php if (!empty($job['company_about'])): ?>
-          <div class="job-tab-panel hidden pt-6 border-t border-slate-100" data-panel="about">
-            <div class="flex items-start gap-4">
-              <?= job_logo_html($job, 'w-12 h-12') ?>
-              <div class="flex-1 min-w-0">
-                <h3 class="text-base font-extrabold text-primary-navy mb-2">About <?= e($job['company']) ?></h3>
-                <div class="prose prose-sm max-w-none prose-headings:text-primary-navy prose-a:text-gold"><?= $job['company_about'] ?></div>
-                <?php if (!empty($companyWebsite)): ?>
-                  <a href="<?= e($companyWebsite) ?>" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-gold hover:underline mt-3 inline-flex items-center gap-1.5">Visit Company Website <i class="fa-solid fa-arrow-right"></i></a>
-                <?php endif; ?>
-              </div>
-            </div>
+      <div class="card p-5">
+        <div class="flex items-start gap-3 mb-3">
+          <div class="w-9 h-9 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-paper-plane"></i></div>
+          <h3 class="text-base font-extrabold text-primary-navy pt-1.5">How to Apply</h3>
+        </div>
+        <p class="text-sm text-slate-500 mb-4">Ready to take the next step? Submit your application for this role below.</p>
+        <div class="flex items-center gap-3">
+          <div class="flex-1 max-w-xs">
+            <?php if ($isClosed): ?>
+              <button type="button" disabled class="btn-gold !px-5 !py-2.5 text-sm w-full opacity-50 cursor-not-allowed flex items-center justify-center gap-2"><i class="fa-solid fa-paper-plane"></i> Applications Closed</button>
+            <?php elseif ($job['apply_type'] === 'form'): ?>
+              <?php if ($canQuickApply): ?>
+                <form method="POST" action="<?= e(url('jobs/' . $job['id'] . '/quick-apply')) ?>" data-confirm="Apply to &ldquo;<?= e($job['title']) ?>&rdquo; using the info and resume on your profile? You can review it afterward from My Job Posts &rarr; Applicants if you change your mind." data-confirm-tone="neutral" data-confirm-icon="fa-regular fa-id-badge" data-confirm-ok-label="Quick Apply">
+                  <?= csrf_field() ?>
+                  <button type="submit" class="btn-gold !px-5 !py-2.5 text-sm w-full flex items-center justify-center gap-2"><i class="fa-regular fa-id-badge"></i> <?= $hasApplied ? 'Quick Re-Apply' : 'Quick Apply with My Profile' ?></button>
+                </form>
+              <?php else: ?>
+                <a href="<?= e(url('jobs/' . $job['id'] . '/apply')) ?>" class="btn-gold !px-5 !py-2.5 text-sm w-full flex items-center justify-center gap-2"><i class="fa-solid fa-paper-plane"></i> <?= $hasApplied ? 'Edit Application' : 'Apply Now' ?></a>
+              <?php endif; ?>
+            <?php elseif ($job['apply_type'] === 'easy_apply'): ?>
+              <form method="POST" action="<?= e(url('jobs/' . $job['id'] . '/apply')) ?>" data-confirm="Apply to &ldquo;<?= e($job['title']) ?>&rdquo; using the info and resume on your profile? You can review it afterward from My Job Posts &rarr; Applicants if you change your mind." data-confirm-tone="neutral" data-confirm-icon="fa-regular fa-id-badge" data-confirm-ok-label="Apply">
+                <?= csrf_field() ?>
+                <button type="submit" class="btn-gold !px-5 !py-2.5 text-sm w-full flex items-center justify-center gap-2"><i class="fa-regular fa-id-badge"></i> <?= $hasApplied ? 'Re-Apply with My Profile' : 'Easy Apply with My Profile' ?></button>
+              </form>
+            <?php else: ?>
+              <form method="POST" action="<?= e(url('jobs/' . $job['id'] . '/apply')) ?>" class="<?= ($job['apply_type'] === 'email' && \App\Core\Auth::check()) ? 'job-apply-email-form' : '' ?>">
+                <?= csrf_field() ?>
+                <button type="submit" class="btn-gold !px-5 !py-2.5 text-sm w-full flex items-center justify-center gap-2"><i class="fa-solid fa-paper-plane"></i> <?= $hasApplied ? 'Apply Again' : 'Apply Now' ?></button>
+              </form>
+            <?php endif; ?>
+          </div>
+          <?php if (\App\Core\Auth::check()): ?>
+            <form method="POST" action="<?= e(url('jobs/' . $job['id'] . '/save')) ?>" class="flex-1 max-w-xs">
+              <?= csrf_field() ?>
+              <button type="submit" class="btn bg-white border border-slate-200 !text-slate-700 hover:bg-slate-50 !px-5 !py-2.5 text-sm w-full flex items-center justify-center gap-2"><i class="<?= $isSaved ? 'fa-solid' : 'fa-regular' ?> fa-bookmark"></i> <?= $isSaved ? 'Saved' : 'Save Job' ?></button>
+            </form>
+          <?php endif; ?>
+        </div>
+        <?php if (!$isClosed && $job['apply_type'] === 'form' && $canQuickApply): ?>
+          <a href="<?= e(url('jobs/' . $job['id'] . '/apply')) ?>" class="text-xs text-slate-500 hover:text-gold mt-2 inline-block">or review &amp; fill out the full form</a>
+        <?php endif; ?>
+        <?php if (!$isClosed && $job['apply_type'] === 'email'): ?>
+          <div class="job-apply-reveal <?= $showApplyReveal ? '' : 'hidden' ?> mt-3 p-4 rounded-lg bg-emerald-50 border border-emerald-100 max-w-lg">
+            <p class="text-xs font-bold text-emerald-800 mb-1">How to apply</p>
+            <?php if (!empty($job['application_instructions'])): ?>
+              <p class="text-sm text-slate-700 whitespace-pre-line"><?= e($job['application_instructions']) ?></p>
+            <?php endif; ?>
+            <p class="text-sm text-slate-700 <?= !empty($job['application_instructions']) ? 'mt-2' : '' ?>">Email: <a href="mailto:<?= e($job['apply_value']) ?>" class="font-semibold text-emerald-700 hover:underline"><?= e($job['apply_value']) ?></a></p>
           </div>
         <?php endif; ?>
       </div>
-      </div>
+    </div>
     </div>
 
     <!-- Sidebar: desktop only. Mobile shows Job Summary and Share within the stacked block below instead. -->
@@ -262,7 +300,7 @@ $experienceLabel = !empty($job['experience_level']) ? (\App\Models\Job::EXPERIEN
     </aside>
   </div>
 
-  <!-- Mobile-only stacked sections, in a fixed reading order (desktop keeps the tabbed layout above). -->
+  <!-- Mobile-only stacked sections, in a fixed reading order (desktop has its own equivalent card stack above, plus a sticky sidebar for Job Summary/Share). -->
   <div class="lg:hidden space-y-6 mt-6">
     <?php if (!empty($job['company_about'])): ?>
       <div class="card p-5">
@@ -419,27 +457,6 @@ $experienceLabel = !empty($job['experience_level']) ? (\App\Models\Job::EXPERIEN
 
 <script>
   (function () {
-    var tabLinks = document.querySelectorAll('.job-tab-link');
-    var panels = document.querySelectorAll('.job-tab-panel');
-
-    function activate(tab) {
-      tabLinks.forEach(function (b) {
-        var isActive = b.dataset.tab === tab;
-        b.classList.toggle('text-gold', isActive);
-        b.classList.toggle('border-gold', isActive);
-        b.classList.toggle('text-slate-500', !isActive);
-        b.classList.toggle('border-transparent', !isActive);
-      });
-      panels.forEach(function (panel) {
-        var show = tab === 'overview' ? panel.dataset.panel !== 'about' : panel.dataset.panel === tab;
-        panel.classList.toggle('hidden', !show);
-      });
-    }
-
-    tabLinks.forEach(function (btn) {
-      btn.addEventListener('click', function () { activate(btn.dataset.tab); });
-    });
-
     document.querySelectorAll('.job-copy-link-btn').forEach(function (copyBtn) {
       var copyMsg = copyBtn.closest('.card').querySelector('.job-copy-link-msg');
       copyBtn.addEventListener('click', function () {
@@ -470,7 +487,9 @@ $experienceLabel = !empty($job['experience_level']) ? (\App\Models\Job::EXPERIEN
     document.querySelectorAll('.job-apply-email-form').forEach(function (form) {
       form.addEventListener('submit', function (e) {
         e.preventDefault();
-        var panel = form.nextElementSibling;
+        var panel = form.closest('.card')
+          ? form.closest('.card').querySelector('.job-apply-reveal')
+          : form.nextElementSibling;
         fetch(form.action, {
           method: 'POST',
           headers: { 'X-Requested-With': 'XMLHttpRequest' },
