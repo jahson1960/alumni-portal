@@ -326,6 +326,12 @@ $router->get('/admin/programs/{id}/edit', 'Admin\\ProgramController@edit');
 $router->post('/admin/programs/{id}', 'Admin\\ProgramController@update');
 $router->post('/admin/programs/{id}/delete', 'Admin\\ProgramController@destroy');
 
+$router->get('/admin/cohorts', 'Admin\\CohortController@index');
+$router->post('/admin/cohorts', 'Admin\\CohortController@store');
+$router->get('/admin/cohorts/{id}/edit', 'Admin\\CohortController@edit');
+$router->post('/admin/cohorts/{id}', 'Admin\\CohortController@update');
+$router->post('/admin/cohorts/{id}/delete', 'Admin\\CohortController@destroy');
+
 // Admin: companies
 $router->get('/admin/companies', 'Admin\\CompanyController@index');
 $router->get('/admin/companies/create', 'Admin\\CompanyController@create');

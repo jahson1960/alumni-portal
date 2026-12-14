@@ -20,6 +20,7 @@ $navItems = [
     'resources' => ['label' => 'Resources', 'icon' => 'fa-folder-open', 'href' => url('admin/resources')],
     'mentorship_areas' => ['label' => 'Mentorship Areas', 'icon' => 'fa-people-arrows', 'href' => url('admin/mentorship-areas')],
     'programs' => ['label' => 'Programs', 'icon' => 'fa-graduation-cap', 'href' => url('admin/programs')],
+    'cohorts' => ['label' => 'Cohorts', 'icon' => 'fa-layer-group', 'href' => url('admin/cohorts')],
     'articles' => ['label' => 'Article Review', 'icon' => 'fa-book', 'href' => url('admin/articles')],
     'giving' => ['label' => 'Giving & Donations', 'icon' => 'fa-hand-holding-heart', 'href' => url('admin/campaigns'), 'matches' => ['campaigns', 'donation_methods', 'donation_confirmations', 'giving_causes']],
     'benefits' => ['label' => 'Benefits', 'icon' => 'fa-gift', 'href' => url('admin/benefits')],

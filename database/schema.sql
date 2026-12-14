@@ -376,6 +376,21 @@ INSERT INTO programs (name) VALUES
 ('DBA'), ('Executive MBA'), ('MBA'), ('MSc Finance'), ('MSc Marketing'), ('MSc Marketing Management');
 
 -- ---------------------------------------------------------------------
+-- cohorts  (admin-managed pick-list of cohorts, same pattern as programs
+-- above - the alumni roster's Cohort field, both when entered manually and
+-- when imported from a spreadsheet, must match a name in this table)
+-- ---------------------------------------------------------------------
+CREATE TABLE cohorts (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL UNIQUE,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+INSERT INTO cohorts (name) VALUES
+('DBA 2020'), ('Executive MBA 2019'), ('Executive MBA 2021'), ('MBA 2019'), ('MBA 2020'),
+('MBA 2021'), ('MBA 2022'), ('MSc Finance 2021'), ('MSc Marketing 2020'), ('MSc Marketing Management 2022');
+
+-- ---------------------------------------------------------------------
 -- events
 -- ---------------------------------------------------------------------
 CREATE TABLE events (

@@ -38,7 +38,13 @@
 
   <div>
     <label class="form-label" for="cohort">Cohort</label>
-    <input type="text" id="cohort" name="cohort" class="form-input" placeholder="e.g. MBA 2019" value="<?= e($row['cohort'] ?? '') ?>" required>
+    <select id="cohort" name="cohort" class="form-input" required>
+      <option value="">Select cohort</option>
+      <?php foreach ($cohorts as $c): ?>
+        <option value="<?= e($c['name']) ?>" <?= ($row['cohort'] ?? '') === $c['name'] ? 'selected' : '' ?>><?= e($c['name']) ?></option>
+      <?php endforeach; ?>
+    </select>
+    <p class="text-xs text-slate-400 mt-1">Manage the list under <a href="<?= e(url('admin/cohorts')) ?>" class="text-sky-600 hover:underline">Admin &gt; Cohorts</a>.</p>
   </div>
 
   <div>

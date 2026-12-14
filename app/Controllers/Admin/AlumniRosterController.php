@@ -4,6 +4,7 @@ namespace App\Controllers\Admin;
 
 use App\Core\SpreadsheetReader;
 use App\Models\AlumniRoster;
+use App\Models\Cohort;
 use App\Models\Program;
 
 class AlumniRosterController extends AdminController
@@ -69,6 +70,7 @@ class AlumniRosterController extends AdminController
             'activeNav' => 'alumni_roster',
             'row' => null,
             'programs' => Program::all('name ASC'),
+            'cohorts' => Cohort::all('name ASC'),
         ]);
     }
 
@@ -90,6 +92,7 @@ class AlumniRosterController extends AdminController
             'activeNav' => 'alumni_roster',
             'row' => $row,
             'programs' => Program::all('name ASC'),
+            'cohorts' => Cohort::all('name ASC'),
         ]);
     }
 
@@ -143,6 +146,8 @@ class AlumniRosterController extends AdminController
         }
         if ($cohort === '') {
             $errors[] = 'A cohort is required.';
+        } elseif (!in_array($cohort, array_column(Cohort::all(), 'name'), true)) {
+            $errors[] = "\"{$cohort}\" is not a known cohort. Add it under Admin > Cohorts first, or pick an existing one.";
         }
 
         if (!$errors) {
@@ -222,8 +227,14 @@ class AlumniRosterController extends AdminController
             $this->redirect('admin/alumni-roster/import');
         }
 
+        $cohortLookup = [];
+        foreach (Cohort::all() as $knownCohort) {
+            $cohortLookup[mb_strtolower($knownCohort['name'])] = $knownCohort['name'];
+        }
+
         $validRows = [];
         $skippedInvalid = 0;
+        $unknownCohorts = [];
 
         foreach ($rows as $row) {
             $mapped = $this->mapImportRow($row);
@@ -242,6 +253,13 @@ class AlumniRosterController extends AdminController
                 $skippedInvalid++;
                 continue;
             }
+
+            $canonicalCohort = $cohortLookup[mb_strtolower($cohort)] ?? null;
+            if ($canonicalCohort === null) {
+                $unknownCohorts[mb_strtolower($cohort)] = $cohort;
+                continue;
+            }
+
             if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
                 $email = '';
             }
@@ -252,9 +270,15 @@ class AlumniRosterController extends AdminController
                 'email' => $email !== '' ? $email : null,
                 'matriculation_year' => $hasValidMatricYear ? (int) $matriculationYear : null,
                 'graduation_year' => $hasValidGradYear ? (int) $graduationYear : null,
-                'cohort' => $cohort,
+                'cohort' => $canonicalCohort,
                 'program' => $program !== '' ? $program : null,
             ];
+        }
+
+        if ($unknownCohorts) {
+            $list = implode(', ', array_map(static fn (string $c): string => "\"{$c}\"", $unknownCohorts));
+            $this->flash('error', "Import stopped - this spreadsheet has cohort(s) that don't exist yet: {$list}. Add them under Admin > Cohorts, then re-upload the file.");
+            $this->redirect('admin/alumni-roster/import');
         }
 
         try {
