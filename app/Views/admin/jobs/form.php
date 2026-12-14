@@ -79,7 +79,7 @@
 
   <div>
     <label class="form-label">Categories</label>
-    <div class="flex flex-wrap gap-3">
+    <div class="flex flex-wrap gap-3 max-h-48 overflow-y-auto pr-1 mega-scroll">
       <?php foreach ($allCategories as $cat): ?>
         <label class="flex items-center gap-1.5 text-sm text-slate-700 bg-slate-50 border border-slate-200 rounded px-2.5 py-1.5">
           <input type="checkbox" name="categories[]" value="<?= $cat['id'] ?>" <?= in_array($cat['id'], $selectedCategoryIds, true) ? 'checked' : '' ?> class="rounded border-slate-300 text-gold focus:ring-gold">
