@@ -270,6 +270,15 @@ $experienceLabel = !empty($job['experience_level']) ? (\App\Models\Job::EXPERIEN
               <p class="text-sm font-semibold text-primary-navy"><?= e(time_ago($job['posted_at'])) ?></p>
             </div>
           </div>
+          <?php if (!empty($job['closing_date'])): ?>
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center flex-shrink-0"><i class="fa-regular fa-calendar-xmark"></i></div>
+              <div>
+                <p class="text-xs text-slate-400"><?= $isClosed ? 'Closed' : 'Closing Date' ?></p>
+                <p class="text-sm font-semibold text-primary-navy"><?= e(format_date($job['closing_date'])) ?></p>
+              </div>
+            </div>
+          <?php endif; ?>
         </div>
       </div>
 
@@ -364,6 +373,15 @@ $experienceLabel = !empty($job['experience_level']) ? (\App\Models\Job::EXPERIEN
             <p class="text-sm font-semibold text-primary-navy"><?= e(time_ago($job['posted_at'])) ?></p>
           </div>
         </div>
+        <?php if (!empty($job['closing_date'])): ?>
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center flex-shrink-0"><i class="fa-regular fa-calendar-xmark"></i></div>
+            <div>
+              <p class="text-xs text-slate-400"><?= $isClosed ? 'Closed' : 'Closing Date' ?></p>
+              <p class="text-sm font-semibold text-primary-navy"><?= e(format_date($job['closing_date'])) ?></p>
+            </div>
+          </div>
+        <?php endif; ?>
       </div>
     </div>
 
