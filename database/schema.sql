@@ -642,6 +642,7 @@ INSERT INTO settings (setting_key, setting_value) VALUES
 ('home_news_count', '4'),
 ('home_jobs_count', '3'),
 ('home_events_count', '3'),
+('home_jobs_mode', 'latest'),
 
 ('cta_subtitle', 'GIVE BACK. MAKE AN IMPACT.'),
 ('cta_title', 'Mentor the next generation of RBSN leaders.'),

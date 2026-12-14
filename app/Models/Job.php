@@ -152,6 +152,20 @@ class Job extends Model
         return [$sql, $params];
     }
 
+    /** Homepage "Jobs" section feed — either the most recent open jobs, or featured-only, per the home_jobs_mode setting. */
+    public static function openForHomepage(int $limit, string $mode = 'latest'): array
+    {
+        $sql = "SELECT * FROM jobs WHERE status='open' AND approval_status='approved' AND (closing_date IS NULL OR closing_date >= CURDATE())";
+        if ($mode === 'featured') {
+            $sql .= ' AND is_featured = 1';
+        }
+        $sql .= ' ORDER BY posted_at DESC';
+        if ($limit > 0) {
+            $sql .= ' LIMIT ' . $limit;
+        }
+        return static::db()->query($sql)->fetchAll();
+    }
+
     /** Most recently posted open, featured job — used for menu/homepage highlight cards. */
     public static function featuredOpen(): array|false
     {

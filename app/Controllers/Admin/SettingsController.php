@@ -60,6 +60,8 @@ class SettingsController extends AdminController
 
         $data['job_posting_mode'] = $this->input('job_posting_mode') === 'direct' ? 'direct' : 'approval';
 
+        $data['home_jobs_mode'] = $this->input('home_jobs_mode') === 'featured' ? 'featured' : 'latest';
+
         $data['theme_mode'] = $this->input('theme_mode') === 'custom' ? 'custom' : 'unified';
 
         foreach ([

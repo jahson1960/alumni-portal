@@ -22,6 +22,8 @@ class HomeController extends Controller
         $news = NewsPost::published($newsCount);
         $featuredNews = array_shift($news);
 
+        $jobsMode = ($settings['home_jobs_mode'] ?? 'latest') === 'featured' ? 'featured' : 'latest';
+
         $this->view('home.index', [
             'title' => Setting::get('site_name', 'Rome Business School Nigeria - Alumni Network'),
             'activeNav' => 'home',
@@ -29,7 +31,8 @@ class HomeController extends Controller
             'heroSlides' => HeroSlide::enabledOrdered(),
             'featuredNews' => $featuredNews,
             'newsList' => $news,
-            'jobs' => Job::open($jobsCount),
+            'jobs' => Job::openForHomepage($jobsCount, $jobsMode),
+            'jobsMode' => $jobsMode,
             'events' => Event::upcoming($eventsCount),
         ]);
     }

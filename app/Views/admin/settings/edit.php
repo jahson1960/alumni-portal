@@ -409,6 +409,14 @@
         <input type="number" id="home_events_count" name="home_events_count" min="1" max="12" class="form-input" value="<?= e($settings['home_events_count'] ?? '3') ?>">
       </div>
     </div>
+    <div class="mt-4">
+      <label class="form-label" for="home_jobs_mode">Homepage Jobs Section Shows</label>
+      <select id="home_jobs_mode" name="home_jobs_mode" class="form-input max-w-xs">
+        <option value="latest" <?= ($settings['home_jobs_mode'] ?? 'latest') === 'latest' ? 'selected' : '' ?>>Latest Jobs</option>
+        <option value="featured" <?= ($settings['home_jobs_mode'] ?? 'latest') === 'featured' ? 'selected' : '' ?>>Featured Jobs Only</option>
+      </select>
+      <p class="text-xs text-slate-400 mt-1">"Featured Jobs Only" shows nothing in that section until a job is marked featured.</p>
+    </div>
   </div>
 
   <div class="card p-6">

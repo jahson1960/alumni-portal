@@ -331,7 +331,7 @@ $heroBtnVClasses = hero_btn_v_classes(
     <!-- Jobs -->
     <div class="flex flex-col">
       <div class="section-header">
-        <h3 class="section-title">Latest Job Opportunities</h3>
+        <h3 class="section-title"><?= $jobsMode === 'featured' ? 'Featured Job Opportunities' : 'Latest Job Opportunities' ?></h3>
         <a href="<?= e(url('jobs')) ?>" class="section-link">View all jobs &rarr;</a>
       </div>
 
@@ -357,7 +357,7 @@ $heroBtnVClasses = hero_btn_v_classes(
           </a>
         <?php endforeach; ?>
         <?php if (empty($jobs)): ?>
-          <p class="text-sm text-slate-400">No open positions right now.</p>
+          <p class="text-sm text-slate-400"><?= $jobsMode === 'featured' ? 'No featured positions right now.' : 'No open positions right now.' ?></p>
         <?php endif; ?>
       </div>
 
