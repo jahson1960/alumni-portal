@@ -79,7 +79,7 @@
 
   <div>
     <label class="form-label">Categories</label>
-    <div class="flex flex-wrap gap-3 max-h-48 overflow-y-auto pr-1 mega-scroll">
+    <div id="job-category-grid" class="flex flex-wrap gap-3 max-h-48 overflow-y-auto pr-1 mega-scroll">
       <?php foreach ($allCategories as $cat): ?>
         <label class="flex items-center gap-1.5 text-sm text-slate-700 bg-slate-50 border border-slate-200 rounded px-2.5 py-1.5">
           <input type="checkbox" name="categories[]" value="<?= $cat['id'] ?>" <?= in_array($cat['id'], $selectedCategoryIds, true) ? 'checked' : '' ?> class="rounded border-slate-300 text-gold focus:ring-gold">
@@ -87,9 +87,14 @@
         </label>
       <?php endforeach; ?>
       <?php if (empty($allCategories)): ?>
-        <p class="text-xs text-slate-400">No job categories yet. <a href="<?= e(url('admin/categories')) ?>" class="text-gold hover:underline">Add one</a>.</p>
+        <p id="job-category-empty-note" class="text-xs text-slate-400">No job categories yet.</p>
       <?php endif; ?>
     </div>
+    <div class="flex gap-2 mt-3">
+      <input type="text" id="new_job_category_input" class="form-input !py-2 !text-sm flex-1" placeholder="Add a new category&hellip;" maxlength="100">
+      <button type="button" id="new_job_category_btn" class="btn bg-white border border-slate-200 !text-slate-700 hover:bg-slate-50 !px-3 !py-2 text-xs whitespace-nowrap flex-shrink-0">+ Add</button>
+    </div>
+    <p id="new_job_category_error" class="hidden text-xs text-red-500 mt-1"></p>
   </div>
 
   <div>
@@ -404,5 +409,70 @@
 
     applyType.addEventListener('change', sync);
     sync();
+  })();
+
+  (function () {
+    var input = document.getElementById('new_job_category_input');
+    var btn = document.getElementById('new_job_category_btn');
+    var grid = document.getElementById('job-category-grid');
+    var errorEl = document.getElementById('new_job_category_error');
+    if (!input || !btn || !grid) return;
+
+    function submitNewCategory() {
+      var name = input.value.trim();
+      errorEl.classList.add('hidden');
+      if (name === '') return;
+
+      var csrfToken = document.querySelector('input[name="_csrf"]').value;
+      btn.disabled = true;
+      var body = new URLSearchParams({ type: 'job', name: name, _csrf: csrfToken });
+      fetch('<?= e(url('admin/categories')) ?>', {
+        method: 'POST',
+        headers: { 'X-Requested-With': 'XMLHttpRequest', 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: body.toString(),
+      })
+        .then(function (res) { return res.json().then(function (data) { return { ok: res.ok, data: data }; }); })
+        .then(function (result) {
+          btn.disabled = false;
+          if (!result.ok) {
+            errorEl.textContent = result.data.error || 'Could not add that category.';
+            errorEl.classList.remove('hidden');
+            return;
+          }
+
+          var emptyNote = document.getElementById('job-category-empty-note');
+          if (emptyNote) emptyNote.remove();
+
+          var label = document.createElement('label');
+          label.className = 'flex items-center gap-1.5 text-sm text-slate-700 bg-slate-50 border border-slate-200 rounded px-2.5 py-1.5';
+
+          var checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          checkbox.name = 'categories[]';
+          checkbox.value = result.data.id;
+          checkbox.checked = true;
+          checkbox.className = 'rounded border-slate-300 text-gold focus:ring-gold';
+
+          label.appendChild(checkbox);
+          label.appendChild(document.createTextNode(result.data.name));
+          grid.appendChild(label);
+          label.scrollIntoView({ block: 'nearest' });
+
+          input.value = '';
+        })
+        .catch(function () {
+          btn.disabled = false;
+          errorEl.textContent = 'Could not add that category - please try again.';
+          errorEl.classList.remove('hidden');
+        });
+    }
+
+    btn.addEventListener('click', submitNewCategory);
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        submitNewCategory();
+      }
+    });
   })();
 </script>
