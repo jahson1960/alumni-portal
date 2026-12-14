@@ -18,23 +18,23 @@
   </div>
 
   <div>
-    <label class="form-label" for="email">Email <span class="text-slate-400 font-normal">(optional)</span></label>
-    <input type="email" id="email" name="email" class="form-input" value="<?= e($row['email'] ?? '') ?>">
-    <p class="text-xs text-slate-400 mt-1">Only needed if you want to use the "Register" button to create this <?= e(term_singular_lc()) ?>'s account directly from the roster, instead of them self-registering.</p>
+    <label class="form-label" for="email">Email</label>
+    <input type="email" id="email" name="email" class="form-input" value="<?= e($row['email'] ?? '') ?>" required>
+    <p class="text-xs text-slate-400 mt-1">Used to self-register, or to create this <?= e(term_singular_lc()) ?>'s account directly from the roster via the "Register" button.</p>
   </div>
 
   <div class="grid grid-cols-2 gap-4">
     <div>
-      <label class="form-label" for="matriculation_year">Matriculation Year <span class="text-slate-400 font-normal">(optional)</span></label>
-      <input type="number" id="matriculation_year" name="matriculation_year" class="form-input" min="1990" max="2100" value="<?= e($row['matriculation_year'] ?? '') ?>">
-      <p class="text-xs text-slate-400 mt-1">The year they enrolled — use this for someone who hasn't graduated yet.</p>
+      <label class="form-label" for="matriculation_year">Matriculation Year</label>
+      <input type="number" id="matriculation_year" name="matriculation_year" class="form-input" min="1990" max="2100" value="<?= e($row['matriculation_year'] ?? '') ?>" required>
+      <p class="text-xs text-slate-400 mt-1">The year they enrolled.</p>
     </div>
     <div>
       <label class="form-label" for="graduation_year">Graduation Year <span class="text-slate-400 font-normal">(optional)</span></label>
       <input type="number" id="graduation_year" name="graduation_year" class="form-input" min="1990" max="2100" value="<?= e($row['graduation_year'] ?? '') ?>">
+      <p class="text-xs text-slate-400 mt-1">Leave blank for someone who hasn't graduated yet.</p>
     </div>
   </div>
-  <p class="text-xs text-slate-400">At least one of Matriculation Year or Graduation Year is required.</p>
 
   <div>
     <label class="form-label" for="cohort">Cohort</label>

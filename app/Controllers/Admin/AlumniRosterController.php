@@ -132,17 +132,18 @@ class AlumniRosterController extends AdminController
         if ($fullName === '') {
             $errors[] = 'Full name is required — it is used as-is to create the ' . term_singular_lc() . "'s account.";
         }
-        if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        if ($email === '') {
+            $errors[] = 'An email address is required.';
+        } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
             $errors[] = 'That email address does not look valid.';
         }
-        if ($matriculationYear !== '' && !ctype_digit($matriculationYear)) {
+        if ($matriculationYear === '') {
+            $errors[] = 'A matriculation year is required.';
+        } elseif (!ctype_digit($matriculationYear)) {
             $errors[] = 'Matriculation year must be a valid year.';
         }
         if ($graduationYear !== '' && !ctype_digit($graduationYear)) {
             $errors[] = 'Graduation year must be a valid year.';
-        }
-        if ($matriculationYear === '' && $graduationYear === '') {
-            $errors[] = 'Enter a matriculation year, a graduation year, or both — e.g. a matriculation year for someone who has not yet graduated.';
         }
         if ($cohort === '') {
             $errors[] = 'A cohort is required.';
