@@ -1,8 +1,33 @@
 <?php require dirname(dirname(__DIR__)) . '/partials/errors.php'; ?>
 
-<form method="POST" action="<?= e(url('admin/settings')) ?>" enctype="multipart/form-data" class="space-y-8 max-w-3xl">
+<?php
+$settingsTabs = [
+    'general' => ['label' => 'General', 'icon' => 'fa-solid fa-gear'],
+    'appearance' => ['label' => 'Appearance', 'icon' => 'fa-solid fa-palette'],
+    'homepage' => ['label' => 'Homepage', 'icon' => 'fa-solid fa-house'],
+    'banners' => ['label' => 'Page Banners', 'icon' => 'fa-regular fa-image'],
+    'jobs' => ['label' => 'Jobs', 'icon' => 'fa-solid fa-briefcase'],
+    'give_back' => ['label' => 'Give Back', 'icon' => 'fa-solid fa-hand-holding-heart'],
+];
+?>
+
+<form method="POST" action="<?= e(url('admin/settings')) ?>" enctype="multipart/form-data" class="max-w-3xl">
   <?= csrf_field() ?>
 
+  <div class="card p-4 flex items-center gap-3 !bg-sky-50 !border-sky-100 mb-6">
+    <i class="fa-solid fa-circle-info text-sky-500"></i>
+    <p class="text-xs text-sky-700">Email theme, delivery rate, broadcast BCC, the outbound queue, and the SMTP connection now live on the <a href="<?= e(url('admin/emails')) ?>" class="font-semibold underline">Emails</a> page.</p>
+  </div>
+
+  <div class="card !rounded-xl !p-2 flex flex-nowrap items-center gap-1 overflow-x-auto overflow-y-hidden mb-6">
+    <?php foreach ($settingsTabs as $key => $meta): ?>
+      <button type="button" class="settings-tab-link flex items-center gap-2 px-4 py-3 text-sm font-semibold whitespace-nowrap border-b-2 -mb-px <?= $key === 'general' ? 'text-gold border-gold' : 'text-slate-600 border-transparent hover:text-primary-navy' ?>" data-tab="<?= e($key) ?>">
+        <i class="<?= e($meta['icon']) ?>"></i> <?= e($meta['label']) ?>
+      </button>
+    <?php endforeach; ?>
+  </div>
+
+  <div class="settings-tab-panel space-y-8" data-panel="general">
   <div class="card p-6">
     <h3 class="section-title text-xs mb-4">General</h3>
     <div class="space-y-4">
@@ -70,7 +95,10 @@
     </div>
   </div>
 
+  </div>
+
   <?php $themeMode = ($settings['theme_mode'] ?? 'unified') === 'custom' ? 'custom' : 'unified'; ?>
+  <div class="settings-tab-panel space-y-8 hidden" data-panel="appearance">
   <div class="card p-6">
     <h3 class="section-title text-xs mb-1">Theme Colors</h3>
     <p class="text-xs text-slate-400 mb-4">Controls the brand accent color used for the navigation menu, buttons &amp; links, and the alumni map.</p>
@@ -246,12 +274,9 @@
       </div>
     </div>
   </div>
-
-  <div class="card p-4 flex items-center gap-3 !bg-sky-50 !border-sky-100">
-    <i class="fa-solid fa-circle-info text-sky-500"></i>
-    <p class="text-xs text-sky-700">Email theme, delivery rate, broadcast BCC, the outbound queue, and the SMTP connection now live on the <a href="<?= e(url('admin/emails')) ?>" class="font-semibold underline">Emails</a> page.</p>
   </div>
 
+  <div class="settings-tab-panel space-y-8 hidden" data-panel="jobs">
   <div class="card p-6">
     <h3 class="section-title text-xs mb-1">Alumni Job Postings</h3>
     <p class="text-xs text-slate-400 mb-4">Controls what happens when an alumnus submits a job through "Post a Job" on the public site.</p>
@@ -309,7 +334,9 @@
       <input type="url" name="jobs_explore_image_url" placeholder="...or paste an image URL" class="form-input">
     </div>
   </div>
+  </div>
 
+  <div class="settings-tab-panel space-y-8 hidden" data-panel="banners">
   <div class="card p-6">
     <h3 class="section-title text-xs mb-1">Alumni Profile Banner</h3>
     <p class="text-xs text-slate-400 mb-4">Background photo shown behind the header on each alumni's profile page.</p>
@@ -391,7 +418,9 @@
       </div>
     </div>
   </div>
+  </div>
 
+  <div class="settings-tab-panel space-y-8 hidden" data-panel="homepage">
   <div class="card p-6">
     <h3 class="section-title text-xs mb-1">Homepage Display Counts</h3>
     <p class="text-xs text-slate-400 mb-4">How many items to show in each homepage section.</p>
@@ -544,7 +573,9 @@
       </div>
     </div>
   </div>
+  </div>
 
+  <div class="settings-tab-panel space-y-8 hidden" data-panel="give_back">
   <div class="card p-6">
     <h3 class="section-title text-xs mb-1">Give Back — Recent Impact</h3>
     <p class="text-xs text-slate-400 mb-4">Shown in the "Recent Impact" card on the Give Back menu.</p>
@@ -563,6 +594,29 @@
       </div>
     </div>
   </div>
+  </div>
 
-  <button type="submit" class="btn-gold">Save Settings</button>
+  <button type="submit" class="btn-gold mt-8">Save Settings</button>
 </form>
+
+<script>
+  (function () {
+    var tabLinks = document.querySelectorAll('.settings-tab-link');
+    var panels = document.querySelectorAll('.settings-tab-panel');
+
+    tabLinks.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        tabLinks.forEach(function (b) {
+          var isActive = b === btn;
+          b.classList.toggle('text-gold', isActive);
+          b.classList.toggle('border-gold', isActive);
+          b.classList.toggle('text-slate-600', !isActive);
+          b.classList.toggle('border-transparent', !isActive);
+        });
+        panels.forEach(function (panel) {
+          panel.classList.toggle('hidden', panel.dataset.panel !== btn.dataset.tab);
+        });
+      });
+    });
+  })();
+</script>
