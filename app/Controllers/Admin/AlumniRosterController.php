@@ -70,7 +70,7 @@ class AlumniRosterController extends AdminController
             'activeNav' => 'alumni_roster',
             'row' => null,
             'programs' => Program::all('name ASC'),
-            'cohorts' => Cohort::all('name ASC'),
+            'cohorts' => Cohort::active('name ASC'),
         ]);
     }
 
@@ -87,12 +87,20 @@ class AlumniRosterController extends AdminController
             $this->redirect('admin/alumni-roster');
         }
 
+        $cohorts = Cohort::active('name ASC');
+        if (!in_array($row['cohort'], array_column($cohorts, 'name'), true)) {
+            // This row's cohort has since been disabled - keep it selectable here so editing
+            // the row without touching the cohort doesn't silently change or clear it.
+            $cohorts[] = ['id' => 0, 'name' => $row['cohort'], 'is_active' => 0];
+            usort($cohorts, fn (array $a, array $b) => strcasecmp($a['name'], $b['name']));
+        }
+
         $this->view('admin.alumni_roster.form', [
             'title' => 'Edit Roster Entry',
             'activeNav' => 'alumni_roster',
             'row' => $row,
             'programs' => Program::all('name ASC'),
-            'cohorts' => Cohort::all('name ASC'),
+            'cohorts' => $cohorts,
         ]);
     }
 
@@ -229,7 +237,7 @@ class AlumniRosterController extends AdminController
         }
 
         $cohortLookup = [];
-        foreach (Cohort::all() as $knownCohort) {
+        foreach (Cohort::active() as $knownCohort) {
             $cohortLookup[mb_strtolower($knownCohort['name'])] = $knownCohort['name'];
         }
 

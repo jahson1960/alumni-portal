@@ -331,6 +331,7 @@ $router->post('/admin/cohorts', 'Admin\\CohortController@store');
 $router->get('/admin/cohorts/{id}/edit', 'Admin\\CohortController@edit');
 $router->post('/admin/cohorts/{id}', 'Admin\\CohortController@update');
 $router->post('/admin/cohorts/{id}/delete', 'Admin\\CohortController@destroy');
+$router->post('/admin/cohorts/{id}/toggle', 'Admin\\CohortController@toggle');
 
 // Admin: companies
 $router->get('/admin/companies', 'Admin\\CompanyController@index');

@@ -41,7 +41,7 @@
     <select id="cohort" name="cohort" class="form-input" required>
       <option value="">Select cohort</option>
       <?php foreach ($cohorts as $c): ?>
-        <option value="<?= e($c['name']) ?>" <?= ($row['cohort'] ?? '') === $c['name'] ? 'selected' : '' ?>><?= e($c['name']) ?></option>
+        <option value="<?= e($c['name']) ?>" <?= ($row['cohort'] ?? '') === $c['name'] ? 'selected' : '' ?>><?= e($c['name']) ?><?= empty($c['is_active']) ? ' (disabled)' : '' ?></option>
       <?php endforeach; ?>
     </select>
     <p class="text-xs text-slate-400 mt-1">Manage the list under <a href="<?= e(url('admin/cohorts')) ?>" class="text-sky-600 hover:underline">Admin &gt; Cohorts</a>.</p>

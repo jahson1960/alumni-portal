@@ -79,4 +79,12 @@ class CohortController extends AdminController
         $this->flash('success', 'Cohort deleted.');
         $this->redirect('admin/cohorts');
     }
+
+    public function toggle(string $id): void
+    {
+        $this->requireCsrf();
+        Cohort::toggleActive((int) $id);
+        $this->flash('success', 'Cohort updated.');
+        $this->redirect('admin/cohorts');
+    }
 }
