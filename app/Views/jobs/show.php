@@ -395,6 +395,12 @@ $experienceLabel = !empty($job['experience_level']) ? (\App\Models\Job::EXPERIEN
           </div>
         <?php endif; ?>
       <?php endif; ?>
+      <?php if (\App\Core\Auth::check()): ?>
+        <form method="POST" action="<?= e(url('jobs/' . $job['id'] . '/save')) ?>" class="mt-3">
+          <?= csrf_field() ?>
+          <button type="submit" class="btn bg-white border border-slate-200 !text-slate-700 hover:bg-slate-50 !px-5 !py-2.5 text-sm w-full flex items-center justify-center gap-2"><i class="<?= $isSaved ? 'fa-solid' : 'fa-regular' ?> fa-bookmark"></i> <?= $isSaved ? 'Saved' : 'Save Job' ?></button>
+        </form>
+      <?php endif; ?>
     </div>
 
     <div class="card p-5">
